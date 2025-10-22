@@ -1,7 +1,7 @@
 " Vim filetype plugin
 " Language:     Mermaid
 " Maintainer:   Craig MacEachern <https://github.com/craigmac/vim-mermaid>
-" Last Change:  2024 Nov 20
+" Last Change:  2025 Oct 22
 
 if exists("b:did_ftplugin")
   finish
@@ -21,6 +21,8 @@ setlocal comments=:%%
 setlocal commentstring=%%\ %s
 setlocal formatoptions+=tcqln formatoptions-=r formatoptions-=o
 setlocal formatlistpat=^\\s*\\d\\+\\.\\s\\+\\\|^\\s*[-*+]\\s\\+\\\|^\\[^\\ze[^\\]]\\+\\]:\\&^.\\{4\\}
+
+setlocal errorformat=%EError:\ Parse\ Error\ on\ line\ %l:,%C%.%#\ \ %s,%C%p^,%Z%m
 
 if exists('b:undo_ftplugin')
   let b:undo_ftplugin .= "|setl cms< com< fo< flp< et< ts< sts< sw<"
